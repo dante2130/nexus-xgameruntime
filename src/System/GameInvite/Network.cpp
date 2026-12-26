@@ -349,7 +349,7 @@ HRESULT AchievementWatcher::Poll( NetworkTransport &network, XUserHandle user, U
     try
     {
         if ( !title || !xuid ) return E_INVALIDARG;
-        { std::lock_guard guard( lock ); if ( now < nextPoll ) return S_FALSE; nextPoll = now + 30000; }
+        { std::lock_guard guard( lock ); if ( now < nextPoll ) return S_FALSE; nextPoll = now + 10000; }
         const auto root = "https://achievements.xboxlive.com/users/xuid(" + std::to_string( xuid ) + ")/achievements?titleId=" + std::to_string( title ) + "&unlockedOnly=true&maxItems=200";
         std::vector<AchievementUnlock> all; std::string token;
         for ( unsigned page = 0; page < 10; ++page )

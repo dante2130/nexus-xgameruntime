@@ -71,9 +71,9 @@ static void Poll()
     network.pages = { Page( Item( "1" ) + "," + Item( "2" ) ) };
     CHECK( "poll-seed", watcher.Poll( network, nullptr, 123, 42, 1000, collect ) == S_OK && ids.empty() );
     CHECK( "poll-url", network.urls[0].starts_with( "https://achievements.xboxlive.com/users/xuid(42)/achievements?titleId=123&unlockedOnly=true" ) );
-    CHECK( "poll-throttled", watcher.Poll( network, nullptr, 123, 42, 2000, collect ) == S_FALSE && network.urls.size() == 1 );
+    CHECK( "poll-throttled", watcher.Poll( network, nullptr, 123, 42, 10999, collect ) == S_FALSE && network.urls.size() == 1 );
     network.pages = { Page( Item( "1" ) + "," + Item( "2" ) + "," + Item( "3" ) ) };
-    CHECK( "poll-diff", (watcher.Poll( network, nullptr, 123, 42, 40000, collect ) == S_OK && ids == std::vector<std::string>{ "3" }) );
+    CHECK( "poll-diff", (watcher.Poll( network, nullptr, 123, 42, 11000, collect ) == S_OK && ids == std::vector<std::string>{ "3" }) );
     CHECK( "poll-dedupe", watcher.Poll( network, nullptr, 123, 42, 80000, collect ) == S_OK && ids.size() == 1 );
     network.pages = { Page( Item( "3" ) + "," + Item( "4", "Achieved", "999" ) + "," + Item( "5", "NotStarted" ) ) };
     CHECK( "poll-filters-other-title-and-locked", watcher.Poll( network, nullptr, 123, 42, 120000, collect ) == S_OK && ids.size() == 1 );
